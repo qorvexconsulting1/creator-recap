@@ -82,6 +82,7 @@ th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid v
 @media (max-width: 900px) { .results { grid-template-columns: minmax(0, 1fr); } th, td { font-size: 14px; padding-right: 8px; } }
 #modes label, #looks label { padding-inline: 14px; }
 .stage button { border-color: #fff; color: var(--ink); }
+.stage textarea { color: var(--ink); line-height: 1.45; resize: vertical; }
 .stage .main { background: #c4501f; border-color: #c4501f; color: #fff; }
 .stage .main:hover { background: #a93418; }
 .stage button:hover:not(.main) { background: #f0dccd; }

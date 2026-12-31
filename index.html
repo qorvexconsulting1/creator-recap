@@ -56,8 +56,11 @@
   </div>
   <div class="stage"><div>
     <canvas id="card" width="1200" height="1200" role="img" aria-label="Recap card"></canvas>
-    <div class="row"><button type="button" class="main" id="save">Download image</button><button type="button" id="copy">Copy post text</button></div>
+    <div class="row"><button type="button" class="main" id="share">Post on LinkedIn</button><button type="button" id="save">Download image</button></div>
     <p id="said" aria-live="polite" style="font-weight:600"></p>
+    <label for="post">Your post, change anything you like</label>
+    <textarea id="post" rows="11"></textarea>
+    <div class="row"><button type="button" id="copy">Copy post text</button><button type="button" id="rewrite">Rewrite from card</button></div>
   </div></div>
 </section>
 <section class="guide" id="get-file"><div class="wrap">
@@ -70,7 +73,7 @@
       <li><b>Press Export.</b> LinkedIn saves an .xlsx file to your computer, usually in Downloads.</li>
       <li><b>Come back here.</b> Press <b>Choose LinkedIn file</b> and pick it, or drag it onto the page. Your card fills itself in.</li>
       <li><b>Make it yours.</b> Add your name, then pick a highlight, an agent style and a colour.</li>
-      <li><b>Press Download image,</b> check the numbers, and post it on LinkedIn.</li>
+      <li><b>Press Post on LinkedIn.</b> Your post is already written and LinkedIn opens with it. Press <b>Ctrl + V</b> (<b>Cmd + V</b> on a Mac) to add your card, check it, then press <b>Post</b>.</li>
     </ol>
   </div>
   <p><b>On a phone, or no file?</b> Type your numbers in the boxes instead.</p>
@@ -80,7 +83,7 @@
 <section class="wrap trust">
   <h2>Your data stays with you</h2>
   <dl>
-    <div><dt>Nothing is sent</dt><dd>The page is locked so that it can't send data anywhere. It has no account, tracking or cookies.</dd></div>
+    <div><dt>Nothing is sent</dt><dd>The page is locked so that it can't send your file or numbers anywhere. Your post text goes to LinkedIn only when you press Post on LinkedIn.</dd></div>
     <div><dt>Messages are never opened</dt><dd>From your archive it reads two lists: connections and posts. It only counts dates.</dd></div>
     <div><dt>Anyone can check</dt><dd>The code is open source under the MIT licence. <a href="https://github.com/qorvexconsulting1/creator-recap">Read it on GitHub</a>.</dd></div>
   </dl>

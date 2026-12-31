@@ -79,6 +79,7 @@ function draw() {
   const { errors, card } = read();
   $('error').textContent = errors.join(' ');
   drawCard($('card').getContext('2d'), card, art[document.querySelector('[name=look]:checked').value]);
+  writePost(card);
   $('card').setAttribute('aria-label', `Recap card for ${card.name || 'you'}, ${card.year}: ${summary(card).join(', ')}. ${card.line}`);
 }
 
@@ -101,7 +102,8 @@ function useData() {
   setFacts(recap.facts);
   const names = { analytics: 'analytics', posts: 'posts', connections: 'connections' };
   let text = `Read your ${data.found.map((f) => names[f]).join(', ')} for ${recap.year}.`;
-  if (recap.partial) text += ` The analytics only cover ${recap.partial[0]} to ${recap.partial[1]}. Export the whole year for full totals.`;
+  $('status').classList.toggle('bad', !!recap.partial);
+  if (recap.partial) text = `This file only covers ${recap.partial[0]} to ${recap.partial[1]}, so your totals are too low. In LinkedIn, choose 365 days, press Show results, then Export again.`;
   if (data.found.includes('analytics') && recap.stats.posts === null) text += ' Your post count is not in this file, so type it in.';
   $('status').textContent = text;
   draw();
@@ -136,7 +138,7 @@ for (const type of ['dragover', 'drop', 'dragleave']) addEventListener(type, (e)
   $('drop').classList.toggle('over', type === 'dragover');
   if (type === 'drop') load([...e.dataTransfer.files]);
 });
-$('clear').onclick = () => { data = emptyData(); blank(); setYears(); $('status').textContent = 'Cleared. Type your numbers or choose a file.'; draw(); $('name').focus(); };
+$('clear').onclick = () => { edited = false; $('status').classList.remove('bad'); data = emptyData(); blank(); setYears(); $('status').textContent = 'Cleared. Type your numbers or choose a file.'; draw(); $('name').focus(); };
 $('year').onchange = () => { if (data.found.length) useData(); else draw(); };
 $('facts').onchange = (e) => { $('line').value = e.target.value; draw(); };
 document.querySelector('.form').addEventListener('input', (e) => {
@@ -148,35 +150,76 @@ document.querySelector('.form').addEventListener('input', (e) => {
     blank();
     if (name !== SAMPLE.name) $('name').value = name;
     $(id).value = value;
+    $('status').classList.remove('bad');
     $('status').textContent = 'Sample cleared. Add the rest of your numbers.';
   }
   draw();
 });
 
 const say = (text) => { $('said').textContent = text; };
-$('save').onclick = async () => {
+// Writes the post from the card. Once someone edits the text, their words stay until they press Rewrite.
+let edited = false;
+function writePost(card) {
+  if (edited) return;
+  const list = summary(card);
+  $('post').value = !list.length ? '' : [
+    card.mode === 'work' ? `What I built in ${card.year}:` : `My ${card.year} on LinkedIn, presented by my agent team:`,
+    '', ...list.map((x) => '• ' + x), ...(card.line ? ['', card.line.replace(/\.?$/, '.')] : []),
+    '', 'How was your year?', ...(card.credit ? ['', 'Make your own card, free: https://qorvexconsulting1.github.io/creator-recap/'] : []),
+    '', '#YearInReview #CreatorRecap'].join('\n');
+}
+$('post').addEventListener('input', () => { edited = true; });
+$('rewrite').onclick = () => { edited = false; draw(); say('Post written again from your card.'); };
+
+// Returns the finished card as an image, or null after saying what is missing.
+async function image() {
   const { errors, card } = read();
   if (errors.length) return say('Fix the number marked in the form first.');
   if (!summary(card).length) return say(card.mode === 'work' ? 'Add at least one project first.' : 'Add at least one number first.');
   await document.fonts.ready;
   draw();
-  $('card').toBlob(async (blob) => {
-    const filename = `creator-recap-${card.year}.png`;
-    try {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      say('Image ready. Check the numbers, then post it.');
-    } catch { say('The image was not saved. You can right-click the card and save it.'); }
-  }, 'image/png');
+  const blob = await new Promise((done) => $('card').toBlob(done, 'image/png'));
+  if (!blob) return say('The image was not made. Try again.');
+  return { blob, card, filename: `creator-recap-${card.year}.png` };
+}
+function download({ blob, filename }) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$('save').onclick = async () => {
+  const made = await image();
+  if (!made) return;
+  download(made);
+  say('Image ready. Check the numbers, then post it.');
+};
+
+// A web page can't attach a picture to a LinkedIn post, so the picture goes on the clipboard and the text in the link.
+$('share').onclick = async () => {
+  if (read().card.sample) return say('This is still the sample. Add your own numbers first.');
+  const made = await image();
+  if (!made) return;
+  const text = $('post').value, file = new File([made.blob], made.filename, { type: 'image/png' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.clipboard.writeText(text); } catch { /* the share sheet still gets the text */ }
+    try { await navigator.share({ files: [file], text }); say('If your text is missing in LinkedIn, paste it. It is copied.'); } catch (e) { if (e.name !== 'AbortError') say('Sharing did not open. Download the image instead.'); }
+    return;
+  }
+  const key = /Mac/.test(navigator.platform) ? 'Cmd + V' : 'Ctrl + V';
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': made.blob })]);
+    say(`LinkedIn is open with your text. Click in the post, press ${key} to add your card, then press Post.`);
+  } catch {
+    download(made);
+    say('LinkedIn is open with your text. Add the image that was just downloaded, then press Post.');
+  }
+  open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), '_blank', 'noopener');
 };
 $('copy').onclick = async () => {
-  const { card } = read(), stats = summary(card);
-  if (!stats.length) return say('Fill in your card first.');
-  const text = [card.mode === 'work' ? `What I built in ${card.year}:` : `My LinkedIn agents just handed in their ${card.year} report:`, '', ...stats, ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
-  try { await navigator.clipboard.writeText(text); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
+  if (!$('post').value) return say('Fill in your card first.');
+  try { await navigator.clipboard.writeText($('post').value); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
 };
 
 loadAgents().then((loaded) => { art.pro = loaded; draw(); });
