@@ -37,8 +37,8 @@ Four colours: Copper, Graphite, Forest and Gold.
 ## How to use
 
 <p align="center">
-  <a href="docs/assets/how-to.mp4"><img src="docs/assets/how-to.gif" alt="How-to video. Open the link, choose 365 days on LinkedIn, press Export, drop the file on Creator Recap, pick a style, then download the image" width="70%"></a>
-  <br><sub>Click to open the <a href="docs/assets/how-to.mp4">30 second video</a>. LinkedIn's screen is redrawn, with made-up numbers.</sub>
+  <a href="docs/assets/how-to.mp4"><img src="docs/assets/how-to.gif" alt="How-to video. Open the link, choose 365 days on LinkedIn, press Export, drop the file on Creator Recap, pick a style, press Post on LinkedIn, then add the card" width="70%"></a>
+  <br><sub>Click to open the <a href="docs/assets/how-to.mp4">36 second video</a>. LinkedIn's screen is redrawn, with made-up numbers.</sub>
 </p>
 
 1. **Open** [Creator Recap](https://qorvexconsulting1.github.io/creator-recap/) on a computer and press **Get it from LinkedIn**.
