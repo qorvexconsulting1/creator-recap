@@ -16,6 +16,7 @@ export function workbook(sheets) {
   return zipSync(files);
 }
 const analytics = (dates) => workbook({
+  DISCOVERY: [['Impressions', 600], ['Members reached', 450]],
   ENGAGEMENT: [['Date', 'Impressions', 'Engagements'], ...dates.map((d, i) => [d, 100 * (i + 1), 5])],
   'TOP POSTS': [['Maximum of 50 posts available'], ['Post URL', 'Post publish date', 'Engagements', '', 'Post URL', 'Post publish date', 'Impressions'], ['https://example.com/a', dates[0], 9, '', 'https://example.com/b', dates[1], 700]],
   FOLLOWERS: [['Total followers on 12/31/2026:', 900], [''], ['Date', 'New followers'], [dates[0], 3], [dates[1], 4]],
@@ -23,7 +24,7 @@ const analytics = (dates) => workbook({
 
 test('reads an analytics export', () => {
   const r = buildRecap(readFile('a.xlsx', analytics(['1/1/2026', '1/31/2026', '12/30/2026'])), 2026);
-  assert.deepEqual(r.stats, { impressions: 600, followers: 7, engagements: 15, posts: 2, connections: null, comments: null });
+  assert.deepEqual(r.stats, { impressions: 600, reached: 450, followers: 7, engagements: 15, posts: 2, connections: null });
   assert.equal(r.trend[0], 300);
   assert.equal(r.trend[11], 300);
   assert.equal(r.partial, null);
@@ -74,4 +75,9 @@ test('compares posts', () => {
   assert.equal(topics(posts)[0].word, 'agent');
   assert.match(brief(posts), /Most seen: "Agent launch"/);
   assert.throws(() => readPosts('a,b\n1,2'), /title/);
+});
+test('reads a list of projects', async () => {
+  const { readWork } = await import('../src/card.js');
+  assert.deepEqual(readWork('Red teaming: Kit: two\n\nNo area\n'), [{ area: 'Red teaming', project: 'Kit: two' }, { area: '', project: 'No area' }]);
+  assert.equal(readWork('a\nb\nc\nd\ne\nf').length, 5);
 });

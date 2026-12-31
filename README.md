@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/cards.png" alt="Three cards with sample numbers. Small robot agents hold up impressions, followers, engagement, posts and connections" width="100%"></p>
+<p align="center"><img src="docs/cards.png" alt="Three cards with sample numbers. Professional robot agents present impressions, followers, engagement and posts" width="100%"></p>
 
 <h1 align="center">Creator Recap</h1>
 
-<p align="center"><b>Meet the agents behind your LinkedIn year.</b><br>Each number gets its own little agent, in one image to share. Drop in the file LinkedIn gives you, or type your numbers. Free, no account, and nothing leaves your browser.</p>
+<p align="center"><b>Meet the agents behind your LinkedIn year.</b><br>Each number gets its own AI agent, in one image to share. Drop in the file LinkedIn gives you, or type your numbers. Free, no account, and nothing leaves your browser.</p>
 
 <p align="center">
   <a href="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml"><img src="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
-  <img src="https://img.shields.io/badge/runs-in_your_browser-0b7c73" alt="Runs in your browser">
+  <img src="https://img.shields.io/badge/runs-in_your_browser-23633b" alt="Runs in your browser">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c8401f" alt="MIT licence"></a>
 </p>
 
@@ -22,16 +22,18 @@
 
 No file? Type your numbers instead.
 
-The agents are drawings that present your numbers. No AI model runs, so there is no key to add and nothing to pay.
+The agents are pictures that present your numbers. No AI model runs, so there is no key to add and nothing to pay.
+
+**Not a numbers person?** Switch to "What I built" and the agents present your projects instead.
 
 ## What it reads
 
 | LinkedIn file | What you get |
 |---|---|
-| **Analytics export** (.xlsx) | Impressions, engagements, new followers, monthly trend, best month, best day and top post |
-| **Data archive** (.zip) | New connections, posts, comments written, favourite day to post and longest posting run |
+| **Analytics export** (.xlsx) | Impressions, people reached, engagements, new followers, best month, best day and top post |
+| **Data archive** (.zip) | New connections, posts, favourite day to post and longest posting run |
 
-LinkedIn sends the connections part of the archive within minutes. The larger archive, with posts and comments, can take a day.
+LinkedIn sends the connections part of the archive within minutes. The larger archive, with your posts, can take a day.
 
 The **Compare posts** page takes a CSV of your posts and shows which got the best response, the words you return to and a brief for the next one.
 

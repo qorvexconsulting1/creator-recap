@@ -5,7 +5,7 @@
 <title>Creator Recap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Little agents hold up your LinkedIn numbers for the year, in one image to share. Free, open source, and your files never leave your browser.">
+<meta name="description" content="AI agents present your LinkedIn numbers for the year, in one image to share. Free, open source, and your files never leave your browser.">
 <link rel="icon" href="docs/icon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -18,8 +18,8 @@
 <section class="studio">
   <div class="form">
     <div>
-      <h1>Meet the agents behind your LinkedIn year</h1>
-      <p class="soft" style="margin-top:12px">Followers, engagement, posts: each number gets its own little agent. Drop in your LinkedIn file or type your numbers, then share the picture. Nothing is uploaded.</p>
+      <h1>Meet your LinkedIn agent team</h1>
+      <p class="soft" style="margin-top:12px">Followers, engagement, posts: each number gets its own AI agent. Drop in your LinkedIn file or type your numbers, then share the picture. Nothing is uploaded.</p>
     </div>
     <div class="drop" id="drop">
       <div class="row">
@@ -31,20 +31,23 @@
     </div>
     <div class="fields">
       <div><label for="name">Name</label><input type="text" id="name" maxlength="40" autocomplete="name"></div>
+      <div><label for="focus">What you work on</label><input type="text" id="focus" maxlength="60"></div>
       <div><label for="year">Year</label><select id="year"></select></div>
     </div>
-    <div>
+    <fieldset><legend>What should your agents show?</legend><div class="swatches" id="modes">
+      <label><input type="radio" name="mode" value="numbers" checked>My LinkedIn numbers</label>
+      <label><input type="radio" name="mode" value="work">What I built</label></div></fieldset>
+    <div id="workbox" hidden><label for="work">Your projects, up to five</label>
+      <textarea id="work" rows="5" aria-describedby="workhelp"></textarea>
+      <p class="soft" id="workhelp" style="margin-top:6px;font-size:14px">One per line, as area: project. For example, Red teaming: my test kit.</p></div>
+    <div id="numberbox">
       <div class="fields" id="stats"></div>
-      <p class="soft" style="margin-top:8px;font-size:14px">Fill in a number and its agent joins the card. The agents are drawings, and the numbers are yours.</p>
+      <p class="soft" style="margin-top:8px;font-size:14px">Fill in a number and its agent joins the card. The agents are pictures, and the numbers are yours.</p>
       <p class="bad" id="error" aria-live="polite"></p>
     </div>
     <fieldset id="factbox"><legend>What stands out</legend><div class="facts" id="facts"></div></fieldset>
     <div><label for="line">Highlight on the card</label><input type="text" id="line" maxlength="110"></div>
     <fieldset><legend>Card colour</legend><div class="swatches" id="styles"></div></fieldset>
-    <details><summary>Monthly impressions</summary>
-      <label for="months">Twelve numbers, January to December, separated by spaces</label>
-      <textarea id="months" rows="2" aria-describedby="error"></textarea>
-    </details>
     <label class="check"><input type="checkbox" id="credit" checked> Show “Made with Creator Recap” on the card</label>
   </div>
   <div class="stage"><div>
@@ -58,15 +61,15 @@
   <div class="cols">
     <div><h3>Analytics: impressions, engagements, followers</h3>
       <ol><li>On a computer, open your LinkedIn profile and choose <b>Post impressions</b> under Analytics.</li><li>Set the dates to cover the whole year.</li><li>Press <b>Export</b> and drop the .xlsx file here.</li></ol></div>
-    <div><h3>Archive: posts, connections, comments</h3>
-      <ol><li>Open <b>Settings</b>, then <b>Data privacy</b>, then <b>Get a copy of your data</b>.</li><li>Pick <b>Connections</b> for a file within minutes. The larger archive also has your posts and comments, and can take a day.</li><li>Drop the .zip file here. You don't need to open it.</li></ol></div>
+    <div><h3>Archive: posts and connections</h3>
+      <ol><li>Open <b>Settings</b>, then <b>Data privacy</b>, then <b>Get a copy of your data</b>.</li><li>Pick <b>Connections</b> for a file within minutes. The larger archive also has your posts, and can take a day.</li><li>Drop the .zip file here. You don't need to open it.</li></ol></div>
   </div>
 </div></section>
 <section class="wrap trust">
   <h2>Your data stays with you</h2>
   <dl>
     <div><dt>Nothing is sent</dt><dd>The page is locked so that it can't send data anywhere. It has no account, tracking or cookies.</dd></div>
-    <div><dt>Messages are never opened</dt><dd>From your archive it reads three lists: connections, posts and comments. It only counts dates.</dd></div>
+    <div><dt>Messages are never opened</dt><dd>From your archive it reads two lists: connections and posts. It only counts dates.</dd></div>
     <div><dt>Anyone can check</dt><dd>The code is open source under the MIT licence. <a href="https://github.com/qorvexconsulting1/creator-recap">Read it on GitHub</a>.</dd></div>
   </dl>
 </section>

@@ -1,16 +1,20 @@
 import { emptyData, merge, readFile, toNumber } from './parse.js';
 import { buildRecap, defaultYear, format, yearsIn } from './recap.js';
-import { drawCard, LABELS, ranked, STYLES } from './card.js';
+import { loadAgents } from './agents.js';
+import { drawCard, LABELS, ranked, readWork, STYLES } from './card.js';
 
 const $ = (id) => document.getElementById(id);
 const KEYS = Object.keys(LABELS);
-const NAMES = { impressions: 'Impressions', followers: 'New followers', engagements: 'Engagements', posts: 'Posts', connections: 'New connections', comments: 'Comments written' };
+const NAMES = { impressions: 'Impressions', reached: 'People reached', followers: 'New followers', engagements: 'Engagements', posts: 'Posts', connections: 'New connections' };
 const SAMPLE = {
-  name: 'Sample Creator', line: 'October was my biggest month, with 14,200 impressions',
-  stats: { impressions: 84000, followers: 1250, engagements: 3400, posts: 48, connections: 310 },
-  months: [3100, 4200, 3900, 5600, 4800, 6300, 5900, 7400, 8200, 14200, 9800, 10600],
+  name: 'Sample Creator', focus: 'Agentic AI security', line: 'October was my biggest month, with 14,200 impressions',
+  work: 'AI safety: Agent Watch\nPrompt security: Prompt Guard\nRed teaming: LAAF\nGovernance: QSAF Tool\nSafe design: Architecture Designer',
+  workLine: 'Open source tools for agentic AI security and safety',
+  stats: { impressions: 84000, reached: 23500, followers: 1250, engagements: 3400, posts: 48 },
 };
-let data = emptyData(), sample = true;
+let data = emptyData(), sample = true, art = {};
+const mode = () => document.querySelector('[name=mode]:checked').value;
+const lines = { numbers: SAMPLE.line, work: SAMPLE.workLine };
 
 for (const key of KEYS) {
   const box = document.createElement('div'), label = document.createElement('label'), input = document.createElement('input');
@@ -23,8 +27,8 @@ for (const key of KEYS) {
 Object.keys(STYLES).forEach((key, i) => {
   const label = document.createElement('label'), input = document.createElement('input'), chip = document.createElement('i');
   Object.assign(input, { type: 'radio', name: 'style', value: key, checked: i === 0 });
-  chip.style.background = STYLES[key].bg;
-  chip.style.border = '1px solid #0b1a3a';
+  chip.style.background = `linear-gradient(90deg, ${STYLES[key].bg} 50%, ${STYLES[key].panel} 50%)`;
+  chip.style.border = '1px solid #17191d';
   label.append(input, chip, key[0].toUpperCase() + key.slice(1));
   $('styles').append(label);
 });
@@ -55,31 +59,34 @@ function read() {
     if (bad) errors.push(`${NAMES[key]} needs a number, such as 1200.`);
     stats[key] = bad ? null : n;
   }
-  const parts = $('months').value.trim().split(/[\s;]+/).filter(Boolean);
-  let trend = null;
-  if (parts.length) {
-    const nums = parts.map((p) => toNumber(p.replace(/,$/, '')));
-    if (nums.length === 12 && nums.every((n) => n !== null)) trend = nums;
-    else errors.push('Monthly impressions needs exactly 12 numbers with spaces between them.');
-  }
-  return { errors, card: { stats, trend, name: $('name').value.trim(), year: +$('year').value, line: $('line').value.trim(), style: document.querySelector('[name=style]:checked').value, credit: $('credit').checked, sample } };
+  const work = readWork($('work').value), isWork = mode() === 'work';
+  return { errors: isWork ? [] : errors, card: { mode: mode(), work, stats, focus: $('focus').value.trim(), name: $('name').value.trim(), year: +$('year').value, line: $('line').value.trim(), style: document.querySelector('[name=style]:checked').value, credit: $('credit').checked, sample: isWork ? $('work').value === SAMPLE.work && $('name').value === SAMPLE.name : sample } };
+}
+
+const summary = (card) => card.mode === 'work' ? card.work.map((w) => (w.area ? `${w.area}: ${w.project}` : w.project)) : ranked(card.stats).map(([k, v]) => `${format(v)} ${LABELS[k]}`);
+
+function showMode() {
+  const isWork = mode() === 'work';
+  for (const [id, hide] of [['workbox', !isWork], ['numberbox', isWork], ['drop', isWork]]) $(id).hidden = hide;
+  $('factbox').hidden = isWork || !$('facts').children.length;
+  $('line').value = lines[mode()];
 }
 
 function draw() {
+  lines[mode()] = $('line').value;
   const { errors, card } = read();
   $('error').textContent = errors.join(' ');
-  drawCard($('card').getContext('2d'), card);
-  $('card').setAttribute('aria-label', `Recap card for ${card.name || 'you'}, ${card.year}: ${ranked(card.stats).map(([k, v]) => `${format(v)} ${LABELS[k]}`).join(', ')}. ${card.line}`);
+  drawCard($('card').getContext('2d'), card, art);
+  $('card').setAttribute('aria-label', `Recap card for ${card.name || 'you'}, ${card.year}: ${summary(card).join(', ')}. ${card.line}`);
 }
 
 function fill(recap) {
   for (const key of KEYS) if (recap.stats[key] !== null && recap.stats[key] !== undefined) $('s-' + key).value = format(recap.stats[key]);
-  $('months').value = recap.trend ? recap.trend.map(format).join(' ') : '';
 }
 
 function blank() {
   for (const key of KEYS) $('s-' + key).value = '';
-  for (const id of ['months', 'line', 'name']) $(id).value = '';
+  for (const id of ['line', 'name']) $(id).value = '';
   sample = false;
   setFacts([]);
 }
@@ -90,7 +97,7 @@ function useData() {
   fill(recap);
   $('line').value = recap.facts[0] ?? '';
   setFacts(recap.facts);
-  const names = { analytics: 'analytics', posts: 'posts', connections: 'connections', comments: 'comments' };
+  const names = { analytics: 'analytics', posts: 'posts', connections: 'connections' };
   let text = `Read your ${data.found.map((f) => names[f]).join(', ')} for ${recap.year}.`;
   if (recap.partial) text += ` The analytics only cover ${recap.partial[0]} to ${recap.partial[1]}. Export the whole year for full totals.`;
   if (data.found.includes('analytics') && recap.stats.posts === null) text += ' Your post count is not in this file, so type it in.';
@@ -132,8 +139,9 @@ $('year').onchange = () => { if (data.found.length) useData(); else draw(); };
 $('facts').onchange = (e) => { $('line').value = e.target.value; draw(); };
 document.querySelector('.form').addEventListener('input', (e) => {
   if (e.target.type === 'file') return;
+  if (e.target.name === 'mode') showMode();
   // Changing a number, name or month makes it the person's own card.
-  if (sample && (/^s-/.test(e.target.id) || e.target.id === 'months')) {
+  if (sample && /^s-/.test(e.target.id)) {
     const { id, value } = e.target, name = $('name').value;
     blank();
     if (name !== SAMPLE.name) $('name').value = name;
@@ -147,7 +155,7 @@ const say = (text) => { $('said').textContent = text; };
 $('save').onclick = async () => {
   const { errors, card } = read();
   if (errors.length) return say('Fix the number marked in the form first.');
-  if (!ranked(card.stats).length) return say('Add at least one number first.');
+  if (!summary(card).length) return say(card.mode === 'work' ? 'Add at least one project first.' : 'Add at least one number first.');
   await document.fonts.ready;
   draw();
   $('card').toBlob(async (blob) => {
@@ -163,16 +171,19 @@ $('save').onclick = async () => {
   }, 'image/png');
 };
 $('copy').onclick = async () => {
-  const { card } = read(), stats = ranked(card.stats);
-  if (!stats.length) return say('Add at least one number first.');
-  const text = [`My LinkedIn agents just handed in their ${card.year} report:`, '', ...stats.map(([k, v]) => `${format(v)} ${LABELS[k]}`), ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
+  const { card } = read(), stats = summary(card);
+  if (!stats.length) return say('Fill in your card first.');
+  const text = [card.mode === 'work' ? `What I built in ${card.year}:` : `My LinkedIn agents just handed in their ${card.year} report:`, '', ...stats, ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
   try { await navigator.clipboard.writeText(text); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
 };
 
+loadAgents().then((loaded) => { art = loaded; draw(); });
 setYears();
 $('name').value = SAMPLE.name;
 $('line').value = SAMPLE.line;
-fill({ stats: SAMPLE.stats, trend: SAMPLE.months });
+$('focus').value = SAMPLE.focus;
+$('work').value = SAMPLE.work;
+fill({ stats: SAMPLE.stats });
 setFacts([]);
 $('status').prepend('This is sample data. ');
 draw();

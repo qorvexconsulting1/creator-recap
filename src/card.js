@@ -1,16 +1,15 @@
 // Draws the 1200 x 1200 card. The screen and the PNG use the same drawing.
-import { AGENTS, drawAgent } from './agents.js';
+import { AGENTS } from './agents.js';
 import { format } from './recap.js';
 
 export const SIZE = 1200;
 export const STYLES = {
-  harbour: { bg: '#0b1a3a', ink: '#ffffff', soft: '#b9c6e4', mark: '#f2b84b', dim: '#33466f' },
-  teal: { bg: '#0b5f58', ink: '#ffffff', soft: '#c3e6df', mark: '#ffe08a', dim: '#2f8079' },
-  signal: { bg: '#a93418', ink: '#ffffff', soft: '#ffdccb', mark: '#ffd36e', dim: '#c9603f' },
-  paper: { bg: '#eef2f8', ink: '#0b1a3a', soft: '#4a5a7d', mark: '#c8401f', dim: '#b6c2d8' },
+  copper: { bg: '#faf7f2', panel: '#c4501f', tile: '#ffffff', shelf: '#f0dccd', ink: '#1b1b1d', soft: '#5e5a55', edge: '#e4dbcf' },
+  graphite: { bg: '#1e1f22', panel: '#c4501f', tile: '#2a2b2f', shelf: '#e9e1d7', ink: '#ffffff', soft: '#c9c4bc', edge: '#3c3d42' },
+  forest: { bg: '#f7f7f1', panel: '#1f5a3c', tile: '#ffffff', shelf: '#d8e6da', ink: '#17211b', soft: '#55605a', edge: '#d9ded4' },
+  gold: { bg: '#fffaf0', panel: '#e0a030', tile: '#ffffff', shelf: '#f7e6c2', ink: '#1f1a12', soft: '#625a4c', edge: '#eadfc8' },
 };
-export const LABELS = { impressions: 'impressions', followers: 'new followers', engagements: 'engagements', posts: 'posts', connections: 'new connections', comments: 'comments written' };
-const MONTHS = 'JFMAMJJASOND';
+export const LABELS = { impressions: 'impressions', reached: 'people reached', followers: 'new followers', engagements: 'engagements', posts: 'posts', connections: 'new connections' };
 
 const font = (weight, size, width = 'normal') => `${weight} ${width === 'wide' ? 'expanded ' : ''}${size}px Archivo, Arial, sans-serif`;
 
@@ -31,99 +30,115 @@ function wrap(ctx, text, max, lines) {
   return out;
 }
 
+// "Red teaming: LAAF" becomes { area, project }. One per line, five at most.
+export function readWork(text) {
+  return text.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 5).map((l) => {
+    const at = l.indexOf(':');
+    return at > 0 ? { area: l.slice(0, at).trim(), project: l.slice(at + 1).trim() || l.slice(0, at).trim() } : { area: '', project: l };
+  });
+}
+
 export function ranked(stats) {
   return Object.keys(LABELS).filter((k) => stats[k] !== null && stats[k] !== undefined).map((k) => [k, stats[k]]);
 }
 
-const PAPER = '#ffffff', INK = '#0b1a3a';
-
-function sign(ctx, x, y, w, h) {
+function bust(ctx, img, x, y, w, h) {
+  if (!img) return;
+  // Fill the frame with the head and shoulders, feet end cropped away.
+  const scale = Math.min(Math.max(w / img.width, h / img.height), (h * 1.6) / img.height);
+  ctx.save();
   ctx.beginPath();
-  ctx.roundRect(x, y, w, h, 12);
-  ctx.fillStyle = PAPER;
-  ctx.fill();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = INK;
-  ctx.stroke();
+  ctx.roundRect(x, y, w, h, [14, 14, 0, 0]);
+  ctx.clip();
+  ctx.drawImage(img, x + w / 2 - (img.width * scale) / 2, y + 12, img.width * scale, img.height * scale);
+  ctx.restore();
 }
 
-function board(ctx, key, value, trend) {
-  const x = 408, y = 262, w = 722, h = 336, inner = w - 72;
-  sign(ctx, x, y, w, h);
-  const peak = trend ? Math.max(...trend) : 0;
-  ctx.fillStyle = INK;
+export function drawCard(ctx, card, art = {}) {
+  const c = STYLES[card.style] ?? STYLES.copper;
+  const pad = 64, split = 660, shelfTop = 706;
+  const work = card.mode === 'work', looks = Object.keys(AGENTS).slice(1);
+  const [hero, ...rest] = work
+    ? card.work.length ? [{ look: 'impressions', text: format(card.work.length), label: card.work.length === 1 ? 'project' : 'projects' }, ...card.work.map((x, i) => ({ look: looks[i], text: x.project, label: x.area }))] : []
+    : ranked(card.stats).map(([key, value], i) => ({ look: key, text: format(value), label: i ? AGENTS[key] : `${LABELS[key]} in ${card.year}` }));
+  ctx.imageSmoothingQuality = 'high';
+  ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.font = font(650, 34);
-  ctx.fillText(AGENTS[key].name, x + 36, y + 58);
-  const text = format(value);
-  const size = fit(ctx, text, 800, peak > 0 ? 136 : 170, inner, 'wide');
-  ctx.fillText(text, x + 32, y + (peak > 0 ? 84 : 130) + size * 0.76);
-  if (!(peak > 0)) return;
-  const gap = 10, bar = (inner - gap * 11) / 12, base = y + h - 34;
-  trend.forEach((v, i) => {
-    const tall = Math.max(4, (v / peak) * 88);
-    ctx.fillStyle = v === peak ? '#e59a12' : '#b4c2de';
-    ctx.fillRect(x + 36 + i * (bar + gap), base - tall, bar, tall);
-    ctx.fillStyle = '#4a5a7d';
-    ctx.font = font(600, 19);
-    ctx.textAlign = 'center';
-    ctx.fillText(MONTHS[i], x + 36 + i * (bar + gap) + bar / 2, base + 22);
-  });
-}
-
-export function drawCard(ctx, card) {
-  const c = STYLES[card.style] ?? STYLES.harbour;
-  const pad = 70, width = SIZE - pad * 2, floor = 958;
   ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, SIZE, SIZE);
-  ctx.fillStyle = c.dim;
-  ctx.fillRect(0, floor - 22, SIZE, SIZE - floor + 22);
-  ctx.textBaseline = 'alphabetic';
 
-  ctx.fillStyle = c.soft;
-  ctx.textAlign = 'left';
-  fit(ctx, card.name || 'Your name', 600, 40, width);
-  ctx.fillText(card.name || 'Your name', pad, 104);
-  ctx.fillStyle = c.ink;
-  const title = `My ${card.year} LinkedIn agents`;
-  fit(ctx, title, 780, 72, width, 'wide');
-  ctx.fillText(title, pad - 2, 190);
-
-  const [hero, ...rest] = ranked(card.stats);
-  if (hero) {
-    board(ctx, hero[0], hero[1], hero[0] === 'impressions' ? card.trend : null);
-    drawAgent(ctx, hero[0], 222, 622, 1.68, 'side');
+  ctx.fillStyle = c.panel;
+  ctx.fillRect(split, 0, SIZE - split, shelfTop - 36);
+  const lead = art[hero?.look ?? 'impressions'];
+  if (lead) {
+    const h = 610, w = (lead.width / lead.height) * h, fitW = Math.min(1, 530 / w);
+    ctx.drawImage(lead, split + (SIZE - split - w * fitW) / 2, shelfTop - 36 - h * fitW, w * fitW, h * fitW);
   }
 
-  const slot = Math.min(width / Math.max(rest.length, 1), 330), left = (SIZE - slot * rest.length) / 2;
-  // One size for every name, small enough for the longest.
-  const nameSize = Math.min(27, ...rest.map(([key]) => fit(ctx, AGENTS[key].name, 650, 27, slot - 14)));
-  rest.forEach(([key, value], i) => {
-    const x = left + slot * (i + 0.5), w = Math.min(slot - 16, 236);
-    drawAgent(ctx, key, x, floor, 0.94);
-    sign(ctx, x - w / 2, 644, w, 84);
-    ctx.fillStyle = INK;
-    ctx.textAlign = 'center';
-    const size = fit(ctx, format(value), 800, 56, w - 28, 'wide');
-    ctx.fillText(format(value), x, 686 + size * 0.36);
+  const left = split - pad - 36;
+  ctx.fillStyle = c.ink;
+  fit(ctx, card.name || 'Your name', 700, 36, left);
+  ctx.fillText(card.name || 'Your name', pad, 98);
+  ctx.fillStyle = c.soft;
+  if (card.focus) { fit(ctx, card.focus, 500, 26, left); ctx.fillText(card.focus, pad, 136); }
+  ctx.fillStyle = c.ink;
+  ctx.font = font(760, 56, 'wide');
+  (work ? ['What I built', `in ${card.year}`] : ['Meet my AI', 'agent team']).forEach((l, i) => ctx.fillText(l, pad - 2, 234 + i * 62));
+  if (hero) {
+    const size = fit(ctx, hero.text, 820, 150, left, 'wide');
+    ctx.fillText(hero.text, pad - 5, 376 + size * 0.5);
+    ctx.fillStyle = c.soft;
+    ctx.font = font(600, 32);
+    ctx.fillText(hero.label, pad, 442 + size * 0.5);
+  }
+  if (card.line) {
     ctx.fillStyle = c.ink;
-    ctx.font = font(650, nameSize);
-    ctx.fillText(AGENTS[key].name, x, floor + 42);
+    ctx.font = font(500, 28);
+    wrap(ctx, card.line, left, 4).forEach((l, i, all) => ctx.fillText(l, pad, 652 - (all.length - 1 - i) * 36));
+  }
+
+  const gap = 18, count = Math.max(rest.length, 3), w = (SIZE - pad * 2 - gap * (count - 1)) / count, h = 368, shelf = 214;
+  const labelSize = Math.min(25, ...rest.map((r) => fit(ctx, r.label, 600, 25, w - 32)));
+  let size = 36;
+  if (work) for (; size > 18; size--) {
+    ctx.font = font(720, size);
+    if (rest.every((r) => { const l = wrap(ctx, r.text, w - 32, 9); return l.length < 3 && !l.some((t) => t.endsWith('…')); })) break;
+  }
+  rest.forEach((r, i) => {
+    const x = pad + i * (w + gap);
+    ctx.beginPath();
+    ctx.roundRect(x, shelfTop, w, h, 14);
+    ctx.fillStyle = c.tile;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = c.edge;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(x, shelfTop, w, shelf, [14, 14, 0, 0]);
+    ctx.fillStyle = c.shelf;
+    ctx.fill();
+    bust(ctx, art[r.look], x, shelfTop, w, shelf);
+    ctx.fillStyle = c.ink;
+    if (work) {
+      ctx.font = font(720, size);
+      const lines = wrap(ctx, r.text, w - 32, 2);
+      lines.forEach((l, n) => ctx.fillText(l, x + 18, shelfTop + shelf + 54 + (n - (lines.length - 1) / 2) * size * 1.1 + 6));
+    } else {
+      fit(ctx, r.text, 780, 54, w - 34, 'wide');
+      ctx.fillText(r.text, x + 17, shelfTop + shelf + 72);
+    }
+    ctx.fillStyle = c.soft;
+    ctx.font = font(600, labelSize);
+    ctx.fillText(r.label, x + 18, shelfTop + shelf + 122);
   });
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = c.ink;
-  if (card.line) {
-    const size = fit(ctx, card.line, 600, 38, width) < 30 ? 30 : null;
-    if (size) ctx.font = font(600, size);
-    wrap(ctx, card.line, width, 2).forEach((l, i, all) => ctx.fillText(l, pad, (all.length > 1 ? 1064 : 1080) + i * 38));
-  }
-  ctx.font = font(550, 24);
-  if (card.credit) ctx.fillText('Made with Creator Recap', pad, 1158);
+  ctx.fillStyle = c.soft;
+  ctx.font = font(550, 23);
+  if (card.credit) ctx.fillText('Made with Creator Recap', pad, 1136);
   if (card.sample) {
     ctx.textAlign = 'right';
-    ctx.font = font(700, 26);
-    ctx.fillText('Sample data', SIZE - pad, 1158);
+    ctx.font = font(700, 25);
+    ctx.fillText('Sample data', SIZE - pad, 1136);
     ctx.textAlign = 'left';
   }
 }

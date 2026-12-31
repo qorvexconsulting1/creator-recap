@@ -20,7 +20,7 @@ npm test
 | `src/parse.js` | Reads LinkedIn's files |
 | `src/recap.js` | Turns them into one year's numbers and highlights |
 | `src/card.js` | Draws the card. Add a colour in `STYLES` |
-| `src/agents.js` | Draws the agent characters. New ones are welcome |
+| `src/agents.js` | Names the agents and loads their pictures from `agents/` |
 | `src/app.js` | The recap page |
 | `src/posts.js`, `src/posts-page.js` | The post comparison page |
 

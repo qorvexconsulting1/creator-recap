@@ -4,10 +4,10 @@ import { unzipSync, strFromU8 } from '../vendor/fflate.js';
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MAX_BYTES = 80 * 1024 * 1024;
 // The only archive files this tool opens. Messages are never unpacked.
-const ARCHIVE = /(^|\/)(connections|shares|comments)\.csv$/i;
+const ARCHIVE = /(^|\/)(connections|shares)\.csv$/i;
 const pad = (n) => String(n).padStart(2, '0');
 
-export const emptyData = () => ({ days: [], followers: [], topPosts: [], postLimitHit: false, posts: [], connections: [], comments: [], found: [] });
+export const emptyData = () => ({ days: [], followers: [], topPosts: [], postLimitHit: false, reached: null, posts: [], connections: [], found: [] });
 
 export function toNumber(value) {
   if (typeof value === 'number') return Number.isFinite(value) ? value : null;
@@ -106,6 +106,9 @@ export function readAnalytics(sheets) {
       if (date) data.days.push({ date, impressions: toNumber(r[i]) ?? 0, engagements: toNumber(r[e]) ?? 0 });
     }
   }
+  // One total for the whole export, so it only counts for the year the export ends in.
+  const reach = (sheets.DISCOVERY ?? []).find((r) => String(r[0]).trim().toLowerCase() === 'members reached');
+  data.reached = reach ? toNumber(reach[1]) : null;
   const followers = sheets.FOLLOWERS ?? [];
   h = findHeader(followers, 'date', 'new followers');
   if (h >= 0) {
@@ -149,7 +152,7 @@ export function readArchiveCsv(name, text) {
     return values.map((v) => toDate(v, order)).filter(Boolean);
   };
   const base = name.toLowerCase().split('/').pop();
-  const [key, header] = base.startsWith('connections') ? ['connections', 'connected on'] : base.startsWith('shares') ? ['posts', 'date'] : base.startsWith('comments') ? ['comments', 'date'] : [];
+  const [key, header] = base.startsWith('connections') ? ['connections', 'connected on'] : base.startsWith('shares') ? ['posts', 'date'] : [];
   const dates = key && take(header);
   if (dates) { data[key] = dates; data.found.push(key); }
   return data;
@@ -157,7 +160,8 @@ export function readArchiveCsv(name, text) {
 
 export function merge(a, b) {
   const out = { ...a, found: [...new Set([...a.found, ...b.found])] };
-  for (const k of ['days', 'followers', 'topPosts', 'posts', 'connections', 'comments']) if (b[k].length) out[k] = b[k];
+  for (const k of ['days', 'followers', 'topPosts', 'posts', 'connections']) if (b[k].length) out[k] = b[k];
+  if (b.reached !== null) out.reached = b.reached;
   if (b.topPosts.length) out.postLimitHit = b.postLimitHit;
   return out;
 }

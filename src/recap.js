@@ -6,7 +6,7 @@ const inYear = (year) => (x) => (x.date ?? x).startsWith(year + '-');
 export const format = (n) => Math.round(n).toLocaleString('en-US');
 
 export function yearsIn(data) {
-  const dates = [...data.days, ...data.followers, ...data.posts, ...data.connections, ...data.comments].map((x) => (x.date ?? x).slice(0, 4));
+  const dates = [...data.days, ...data.followers, ...data.posts, ...data.connections].map((x) => (x.date ?? x).slice(0, 4));
   return [...new Set(dates)].map(Number).sort((a, b) => b - a);
 }
 
@@ -33,11 +33,11 @@ export function buildRecap(data, year) {
   const has = (key) => data.found.includes(key);
   const stats = {
     impressions: days.length ? sum(days, 'impressions') : null,
+    reached: data.reached !== null && days.length && days.length === data.days.length ? data.reached : null,
     followers: followers.length ? sum(followers, 'count') : null,
     engagements: days.length ? sum(days, 'engagements') : null,
     posts: has('posts') ? posts.length : top.length && !data.postLimitHit ? top.length : null,
     connections: has('connections') ? data.connections.filter(y).length : null,
-    comments: has('comments') ? data.comments.filter(y).length : null,
   };
   const months = Array(12).fill(0);
   if (days.length) days.forEach((d) => { months[+d.date.slice(5, 7) - 1] += d.impressions; });
