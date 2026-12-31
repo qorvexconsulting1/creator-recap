@@ -21,6 +21,11 @@ jobs:
         with: {node-version: 22}
       - run: npm test
       - run: mkdir site && cp -r index.html posts.html styles.css src vendor fonts docs agents site/
+      # Stamps each version so a browser never mixes an old script with a new page.
+      - run: |
+          V=${GITHUB_SHA::7}
+          sed -i -E "s#(src=\"src/[a-z-]+\.js|href=\"styles\.css)\"#\1?v=$V\"#" site/*.html
+          sed -i -E "s#(from '\.[a-z./-]+\.js)'#\1?v=$V'#" site/src/*.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
