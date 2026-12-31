@@ -1,56 +1,95 @@
-<p align="center"><img src="docs/cards.png" alt="Three cards with sample numbers. Professional robot agents present impressions, followers, engagement and posts" width="100%"></p>
+<p align="center">
+  <img src="docs/assets/hero.jpg" alt="Creator Recap. Meet the agents behind your year. Three robot agents in white and graphite armour, one holding a shield, present sample impressions, followers and engagement numbers." width="100%">
+</p>
 
-<h1 align="center">Creator Recap</h1>
-
-<p align="center"><b>Meet the agents behind your LinkedIn year.</b><br>Each number gets its own AI agent, in one image to share. Drop in the file LinkedIn gives you, or type your numbers. Free, no account, and nothing leaves your browser.</p>
+<p align="center">
+  <b>A free page that turns your LinkedIn year into one image.</b><br>
+  Every number gets its own AI agent: impressions, reach, followers, engagement, posts and connections. Drop in the file LinkedIn gives you, or type your numbers, then share the picture.
+</p>
 
 <p align="center">
   <a href="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml"><img src="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
-  <img src="https://img.shields.io/badge/runs-in_your_browser-23633b" alt="Runs in your browser">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c8401f" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/runs-in_your_browser-c4501f" alt="Runs in your browser">
+  <img src="https://img.shields.io/badge/account-not_needed-1e1f22" alt="No account needed">
+  <img src="https://img.shields.io/badge/data_sent-none-1f5a3c" alt="No data sent">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-e0a030" alt="MIT licence"></a>
 </p>
 
-<p align="center"><a href="https://qorvexconsulting1.github.io/creator-recap/"><b>Make my recap</b></a></p>
+<h3 align="center"><a href="https://qorvexconsulting1.github.io/creator-recap/">Make my recap</a></h3>
 
-<p align="center"><img src="docs/demo.gif" alt="A made-up LinkedIn file is loaded, a highlight is picked and the card changes colour" width="100%"><br><sub>Made-up name and numbers.</sub></p>
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="Screen recording. A made-up LinkedIn file is loaded, a highlight is picked, the card changes colour, and the agents switch to projects and then to cartoons" width="100%">
+  <br><sub>Made-up name and numbers. There is nothing to install.</sub>
+</p>
 
-## How to use it
+## Pick your card
 
-1. **Get your file.** On LinkedIn, open Post impressions under Analytics, set the dates to the whole year and press Export.
-2. **Drop it on the page.** Pick the highlight and the colour you like.
-3. **Download the image** and post it.
+<table>
+<tr>
+<td width="33%"><img src="docs/assets/card-numbers.jpg" alt="Card with professional agents presenting LinkedIn numbers"><br><b>Your numbers.</b> The year on LinkedIn, with a highlight you choose.</td>
+<td width="33%"><img src="docs/assets/card-projects.jpg" alt="Card with professional agents presenting five projects"><br><b>What you built.</b> Up to five projects instead of numbers.</td>
+<td width="33%"><img src="docs/assets/card-cartoon.jpg" alt="Card with cartoon agents presenting LinkedIn numbers"><br><b>Cartoon agents.</b> The same card, with a friendlier team.</td>
+</tr>
+</table>
 
-No file? Type your numbers instead.
+Four colours: Copper, Graphite, Forest and Gold.
 
-The agents are pictures that present your numbers. No AI model runs, so there is no key to add and nothing to pay.
+## How to use
 
-**Not a numbers person?** Switch to "What I built" and the agents present your projects instead.
+1. **Open** [the page](https://qorvexconsulting1.github.io/creator-recap/).
+2. **Add your year.** Drop in your LinkedIn file, or type your numbers.
+3. **Pick** a highlight, an agent style and a colour.
+4. **Press Download image,** check the numbers, and post it.
 
-## What it reads
+## Get your LinkedIn file
 
-| LinkedIn file | What you get |
+| File | How to get it | How long |
+|---|---|---|
+| **Analytics** (.xlsx) | On a computer, open your profile, choose **Post impressions** under Analytics, set the dates to the whole year and press **Export** | Right away |
+| **Data archive** (.zip) | **Settings**, **Data privacy**, **Get a copy of your data** | Minutes for connections only. The larger one, with posts, can take a day |
+
+Use either one, or both.
+
+## Meet the agents
+
+| | |
 |---|---|
-| **Analytics export** (.xlsx) | Impressions, people reached, engagements, new followers, best month, best day and top post |
-| **Data archive** (.zip) | New connections, posts, favourite day to post and longest posting run |
+| 🛡️ **Impressions agent** | Leads the team and shows how often your posts were seen |
+| 🎧 **Reach agent** | How many different people saw them |
+| 🌐 **Followers agent** | New followers this year |
+| 📈 **Engagement agent** | Reactions, comments, reposts and other responses |
+| ✍️ **Posts agent** | How many posts you published |
+| 🔒 **Connections agent** | New connections this year |
 
-LinkedIn sends the connections part of the archive within minutes. The larger archive, with your posts, can take a day.
+They are pictures that present your numbers. No AI model runs, so there is no key to add and nothing to pay.
 
-The **Compare posts** page takes a CSV of your posts and shows which got the best response, the words you return to and a brief for the next one.
+## What else it does
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/studio.png" alt="The recap page: number boxes on the left and the finished card on the right"><br><b>Finds your highlights.</b> Best month, best day, top post, favourite day to post and longest posting run.</td>
+<td width="50%"><img src="docs/assets/compare.png" alt="The compare page: posts ranked by response, with a brief for the next post"><br><b>Compares your posts.</b> See which got the best response, and get a brief for the next one.</td>
+</tr>
+</table>
 
 ## Your data
 
-- The page can't send your data anywhere. A [security rule](PRIVACY.md) in it blocks requests.
-- Messages in your archive are never opened.
-- No account, tracking or cookies.
+- **Nothing is sent.** The files are read in your browser, and a security rule in the page blocks it from sending requests.
+- **Messages are never opened.** From an archive it reads connections and posts, and keeps only their dates.
+- **No account, tracking or cookies.** Close the page and it is gone.
 
-## Good to know
+Read the [privacy notes](PRIVACY.md) and [how it is secured](SECURITY.md).
 
-- LinkedIn doesn't offer most people a way to connect this data directly, so the tool reads the files it lets you download.
-- The analytics export lists 50 top posts at most, so it may not give your post count. Type it in, or add the larger archive.
-- It expects LinkedIn's files in English. If yours isn't read, [tell us](https://github.com/qorvexconsulting1/creator-recap/issues/new/choose) without attaching the file.
+## What it can't do
 
-## Help build it
+- **Connect to your LinkedIn account.** It reads the files LinkedIn lets you download.
+- **Always know your post count.** The analytics file lists 50 top posts at most. Type the number in, or add the larger archive.
+- **Read every language yet.** It expects LinkedIn's files in English. If yours isn't read, [tell us](https://github.com/qorvexconsulting1/creator-recap/issues/new/choose) without attaching the file.
 
-New card colours, languages and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Found a security problem? See [SECURITY.md](SECURITY.md).
+## Help and contributing
 
-[MIT licence](LICENSE), by Qorvex Consulting. An independent project, not affiliated with or endorsed by LinkedIn, which is a trademark of its owner.
+New agents, colours and languages are welcome. See [how to contribute](CONTRIBUTING.md), or share a bug or an idea in [Issues](https://github.com/qorvexconsulting1/creator-recap/issues).
+
+---
+
+<p align="center"><sub>Open source under the <a href="LICENSE">MIT licence</a>. Built and maintained by <a href="https://qorvexconsulting.com">Qorvex Consulting</a>, AI security and digital identity.<br>An independent project, not affiliated with or endorsed by LinkedIn, which is a trademark of its owner.</sub></p>

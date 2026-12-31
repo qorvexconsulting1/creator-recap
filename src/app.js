@@ -1,6 +1,7 @@
 import { emptyData, merge, readFile, toNumber } from './parse.js';
 import { buildRecap, defaultYear, format, yearsIn } from './recap.js';
 import { loadAgents } from './agents.js';
+import { drawCartoons } from './cartoons.js';
 import { drawCard, LABELS, ranked, readWork, STYLES } from './card.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,7 +13,8 @@ const SAMPLE = {
   workLine: 'Open source tools for agentic AI security and safety',
   stats: { impressions: 84000, reached: 23500, followers: 1250, engagements: 3400, posts: 48 },
 };
-let data = emptyData(), sample = true, art = {};
+let data = emptyData(), sample = true;
+const art = { pro: {}, cartoon: drawCartoons() };
 const mode = () => document.querySelector('[name=mode]:checked').value;
 const lines = { numbers: SAMPLE.line, work: SAMPLE.workLine };
 
@@ -76,7 +78,7 @@ function draw() {
   lines[mode()] = $('line').value;
   const { errors, card } = read();
   $('error').textContent = errors.join(' ');
-  drawCard($('card').getContext('2d'), card, art);
+  drawCard($('card').getContext('2d'), card, art[document.querySelector('[name=look]:checked').value]);
   $('card').setAttribute('aria-label', `Recap card for ${card.name || 'you'}, ${card.year}: ${summary(card).join(', ')}. ${card.line}`);
 }
 
@@ -177,7 +179,7 @@ $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(text); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
 };
 
-loadAgents().then((loaded) => { art = loaded; draw(); });
+loadAgents().then((loaded) => { art.pro = loaded; draw(); });
 setYears();
 $('name').value = SAMPLE.name;
 $('line').value = SAMPLE.line;

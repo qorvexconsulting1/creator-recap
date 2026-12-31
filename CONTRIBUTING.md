@@ -21,6 +21,7 @@ npm test
 | `src/recap.js` | Turns them into one year's numbers and highlights |
 | `src/card.js` | Draws the card. Add a colour in `STYLES` |
 | `src/agents.js` | Names the agents and loads their pictures from `agents/` |
+| `src/cartoons.js` | Draws the cartoon agents |
 | `src/app.js` | The recap page |
 | `src/posts.js`, `src/posts-page.js` | The post comparison page |
 
