@@ -7,7 +7,7 @@ const KEYS = Object.keys(LABELS);
 const NAMES = { impressions: 'Impressions', followers: 'New followers', engagements: 'Engagements', posts: 'Posts', connections: 'New connections', comments: 'Comments written' };
 const SAMPLE = {
   name: 'Sample Creator', line: 'October was my biggest month, with 14,200 impressions',
-  stats: { impressions: 84000, followers: 1250, engagements: 3400, posts: 48 },
+  stats: { impressions: 84000, followers: 1250, engagements: 3400, posts: 48, connections: 310 },
   months: [3100, 4200, 3900, 5600, 4800, 6300, 5900, 7400, 8200, 14200, 9800, 10600],
 };
 let data = emptyData(), sample = true;
@@ -165,7 +165,7 @@ $('save').onclick = async () => {
 $('copy').onclick = async () => {
   const { card } = read(), stats = ranked(card.stats);
   if (!stats.length) return say('Add at least one number first.');
-  const text = [`My ${card.year} on LinkedIn:`, '', ...stats.map(([k, v]) => `${format(v)} ${LABELS[k]}`), ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
+  const text = [`My LinkedIn agents just handed in their ${card.year} report:`, '', ...stats.map(([k, v]) => `${format(v)} ${LABELS[k]}`), ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
   try { await navigator.clipboard.writeText(text); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
 };
 

@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/cards.png" alt="Three recap cards with sample numbers, in navy, teal and red" width="100%"></p>
+<p align="center"><img src="docs/cards.png" alt="Three cards with sample numbers. Small robot agents hold up impressions, followers, engagement, posts and connections" width="100%"></p>
 
 <h1 align="center">Creator Recap</h1>
 
-<p align="center"><b>Turn your LinkedIn year into one image.</b><br>Drop in the file LinkedIn gives you, or type your numbers. Free, no account, and nothing leaves your browser.</p>
+<p align="center"><b>Meet the agents behind your LinkedIn year.</b><br>Each number gets its own little agent, in one image to share. Drop in the file LinkedIn gives you, or type your numbers. Free, no account, and nothing leaves your browser.</p>
 
 <p align="center">
   <a href="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml"><img src="https://github.com/qorvexconsulting1/creator-recap/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
@@ -21,6 +21,8 @@
 3. **Download the image** and post it.
 
 No file? Type your numbers instead.
+
+The agents are drawings that present your numbers. No AI model runs, so there is no key to add and nothing to pay.
 
 ## What it reads
 
