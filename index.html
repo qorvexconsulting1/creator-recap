@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Creator Recap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="AI agents present your LinkedIn numbers for the year, in one image to share. Free, open source, and your files never leave your browser.">
 <link rel="icon" href="docs/icon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -24,10 +24,11 @@
     <div class="drop" id="drop">
       <div class="row">
         <button type="button" class="main" id="pick">Choose LinkedIn file</button>
+        <a class="btn" href="https://www.linkedin.com/analytics/creator/content/" target="_blank" rel="noopener">Get it from LinkedIn</a>
         <button type="button" id="clear">Clear everything</button>
       </div>
       <input class="sr" type="file" id="file" multiple accept=".xlsx,.zip,.csv" tabindex="-1" aria-label="LinkedIn file">
-      <p id="status" aria-live="polite">Analytics export (.xlsx), data archive (.zip) or both. <a href="#get-file">How to get them</a></p>
+      <p id="status" aria-live="polite">Analytics export (.xlsx), data archive (.zip) or both. <a href="#get-file">Watch how, 30 seconds</a></p>
     </div>
     <div class="fields">
       <div><label for="name">Name</label><input type="text" id="name" maxlength="40" autocomplete="name"></div>
@@ -60,13 +61,21 @@
   </div></div>
 </section>
 <section class="guide" id="get-file"><div class="wrap">
-  <h2>Get your file from LinkedIn</h2>
-  <div class="cols">
-    <div><h3>Analytics: impressions, engagements, followers</h3>
-      <ol><li>On a computer, open your LinkedIn profile and choose <b>Post impressions</b> under Analytics.</li><li>Set the dates to cover the whole year.</li><li>Press <b>Export</b> and drop the .xlsx file here.</li></ol></div>
-    <div><h3>Archive: posts and connections</h3>
-      <ol><li>Open <b>Settings</b>, then <b>Data privacy</b>, then <b>Get a copy of your data</b>.</li><li>Pick <b>Connections</b> for a file within minutes. The larger archive also has your posts, and can take a day.</li><li>Drop the .zip file here. You don't need to open it.</li></ol></div>
+  <h2>How to make your card</h2>
+  <div class="how">
+    <video controls playsinline preload="none" poster="docs/assets/how-to.jpg" width="720" height="720" aria-label="A 30 second video of the steps on this page, with music and no speech"><source src="docs/assets/how-to.mp4" type="video/mp4"></video>
+    <ol class="steps">
+      <li><b>Open your numbers.</b> On a computer, <a href="https://www.linkedin.com/analytics/creator/content/" target="_blank" rel="noopener">open your LinkedIn post analytics</a> and sign in if it asks.</li>
+      <li><b>Choose the year.</b> Change <b>7 days</b> to <b>365 days</b> and press <b>Show results</b>.</li>
+      <li><b>Press Export.</b> LinkedIn saves an .xlsx file to your computer, usually in Downloads.</li>
+      <li><b>Come back here.</b> Press <b>Choose LinkedIn file</b> and pick it, or drag it onto the page. Your card fills itself in.</li>
+      <li><b>Make it yours.</b> Add your name, then pick a highlight, an agent style and a colour.</li>
+      <li><b>Press Download image,</b> check the numbers, and post it on LinkedIn.</li>
+    </ol>
   </div>
+  <p><b>On a phone, or no file?</b> Type your numbers in the boxes instead.</p>
+  <details><summary>Add your posts and new connections too</summary>
+    <p>In LinkedIn, open <b>Settings</b>, <b>Data privacy</b>, then <b>Get a copy of your data</b>. Connections alone are ready within minutes. The larger archive also has your posts, and can take a day. Drop the .zip file here without opening it.</p></details>
 </div></section>
 <section class="wrap trust">
   <h2>Your data stays with you</h2>

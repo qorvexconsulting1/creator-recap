@@ -36,16 +36,25 @@ Four colours: Copper, Graphite, Forest and Gold.
 
 ## How to use
 
-1. **Open** [the page](https://qorvexconsulting1.github.io/creator-recap/).
-2. **Add your year.** Drop in your LinkedIn file, or type your numbers.
-3. **Pick** a highlight, an agent style and a colour.
-4. **Press Download image,** check the numbers, and post it.
+<p align="center">
+  <a href="docs/assets/how-to.mp4"><img src="docs/assets/how-to.gif" alt="How-to video. Open the link, choose 365 days on LinkedIn, press Export, drop the file on Creator Recap, pick a style, then download the image" width="70%"></a>
+  <br><sub>Click to open the <a href="docs/assets/how-to.mp4">30 second video</a>. LinkedIn's screen is redrawn, with made-up numbers.</sub>
+</p>
+
+1. **Open** [Creator Recap](https://qorvexconsulting1.github.io/creator-recap/) on a computer and press **Get it from LinkedIn**.
+2. **Choose the year.** Change **7 days** to **365 days** and press **Show results**.
+3. **Press Export.** LinkedIn saves a file to your computer, usually in Downloads.
+4. **Go back and press Choose LinkedIn file,** or drag the file onto the page. The card fills itself in.
+5. **Make it yours.** Add your name, then pick a highlight, an agent style and a colour.
+6. **Press Download image,** check the numbers, and post it.
+
+On a phone, or no file? Type your numbers instead.
 
 ## Get your LinkedIn file
 
 | File | How to get it | How long |
 |---|---|---|
-| **Analytics** (.xlsx) | On a computer, open your profile, choose **Post impressions** under Analytics, set the dates to the whole year and press **Export** | Right away |
+| **Analytics** (.xlsx) | On a computer, open [your post analytics](https://www.linkedin.com/analytics/creator/content/), change **7 days** to **365 days**, press **Show results**, then **Export** | Right away |
 | **Data archive** (.zip) | **Settings**, **Data privacy**, **Get a copy of your data** | Minutes for connections only. The larger one, with posts, can take a day |
 
 Use either one, or both.

@@ -55,8 +55,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: 
 details summary::before { content: '+'; width: 20px; font-size: 20px; }
 details[open] summary::before { content: '–'; }
 .guide { background: var(--red); color: #fff; padding-block: 56px; }
-.guide .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 64px; margin-top: 28px; }
-.guide ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.guide p { margin-top: 28px; }
+.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 56px; margin-top: 28px; align-items: center; }
+.how video { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--ink); }
+.steps { margin: 0; padding-left: 26px; display: grid; gap: 14px; font-size: 18px; }
+.steps li::marker { font-weight: 700; }
 .trust { padding-block: 56px; display: grid; gap: 28px; }
 .trust dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 48px; }
 .trust dt { font-weight: 700; font-size: 18px; }
@@ -66,6 +69,7 @@ details[open] summary::before { content: '–'; }
   .stage { grid-row: 1; padding: 24px; }
   .stage > div { position: static; }
   .form { padding: 28px 24px; }
+  .how { grid-template-columns: minmax(0, 1fr); }
 }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
