@@ -37,8 +37,8 @@ Four colours: Copper, Graphite, Forest and Gold.
 ## How to use
 
 <p align="center">
-  <a href="docs/assets/how-to.mp4"><img src="docs/assets/how-to.gif" alt="How-to video. Open the link, choose 365 days on LinkedIn, press Export, drop the file on Creator Recap, pick a style, press Post on LinkedIn, then add the card" width="70%"></a>
-  <br><sub>Click to open the <a href="docs/assets/how-to.mp4">36 second video</a>. LinkedIn's screen is redrawn, with made-up numbers.</sub>
+  <a href="https://qorvexconsulting1.github.io/creator-recap/docs/assets/how-to.mp4"><img src="docs/assets/how-to.gif" alt="How-to video. Open the link, choose 365 days on LinkedIn, press Export, drop the file on Creator Recap, pick a style, press Post on LinkedIn, then add the card" width="70%"></a>
+  <br><sub>Click to open the <a href="https://qorvexconsulting1.github.io/creator-recap/docs/assets/how-to.mp4">36 second video</a>. LinkedIn's screen is redrawn, with made-up numbers.</sub>
 </p>
 
 1. **Open** [Creator Recap](https://qorvexconsulting1.github.io/creator-recap/) on a computer and press **Get it from LinkedIn**.
@@ -54,8 +54,8 @@ On a phone, or no file? Type your numbers instead.
 
 <table>
 <tr>
-<td width="50%"><a href="docs/videos/how-to.mp4"><img src="docs/assets/how-to.jpg" alt="Cover of the how-to video"></a><br><b><a href="docs/videos/how-to.mp4">How to make your card</a></b><br>36 seconds, full size.</td>
-<td width="50%"><a href="docs/videos/happy-new-year-2027.mp4"><img src="docs/videos/happy-new-year-2027.jpg" alt="Three robot agents under the words Happy New Year 2027"></a><br><b><a href="docs/videos/happy-new-year-2027.mp4">Happy New Year 2027</a></b><br>18 seconds, from Qorvex Consulting.</td>
+<td width="50%"><a href="https://qorvexconsulting1.github.io/creator-recap/docs/videos/how-to.mp4"><img src="docs/assets/how-to.jpg" alt="Cover of the how-to video"></a><br><b><a href="https://qorvexconsulting1.github.io/creator-recap/docs/videos/how-to.mp4">How to make your card</a></b><br>36 seconds, full size.</td>
+<td width="50%"><a href="https://qorvexconsulting1.github.io/creator-recap/docs/videos/happy-new-year-2027.mp4"><img src="docs/videos/happy-new-year-2027.jpg" alt="Three robot agents under the words Happy New Year 2027"></a><br><b><a href="https://qorvexconsulting1.github.io/creator-recap/docs/videos/happy-new-year-2027.mp4">Happy New Year 2027</a></b><br>18 seconds, from Qorvex Consulting.</td>
 </tr>
 </table>
 
