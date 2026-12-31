@@ -18,7 +18,7 @@
 <h3 align="center"><a href="https://qorvexconsulting1.github.io/creator-recap/">Make my recap</a></h3>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="Screen recording. A made-up LinkedIn file is loaded, a highlight is picked, the card changes colour, and the agents switch to projects and then to cartoons" width="100%">
+  <img src="docs/assets/demo.gif" alt="Screen recording. A made-up LinkedIn file is loaded, a highlight is picked, the agents switch to cartoons, the card changes colour, and the finished post is ready to share with Post on LinkedIn" width="100%">
   <br><sub>Made-up name and numbers. There is nothing to install.</sub>
 </p>
 
@@ -49,6 +49,15 @@ Four colours: Copper, Graphite, Forest and Gold.
 6. **Press Post on LinkedIn.** The site writes the post for you and opens LinkedIn with it filled in. Click the picture button there and choose your card from Downloads. Check it, then press **Post**.
 
 On a phone, or no file? Type your numbers instead.
+
+## Videos
+
+<table>
+<tr>
+<td width="50%"><a href="docs/videos/how-to.mp4"><img src="docs/assets/how-to.jpg" alt="Cover of the how-to video"></a><br><b><a href="docs/videos/how-to.mp4">How to make your card</a></b><br>36 seconds, full size.</td>
+<td width="50%"><a href="docs/videos/happy-new-year-2027.mp4"><img src="docs/videos/happy-new-year-2027.jpg" alt="Three robot agents under the words Happy New Year 2027"></a><br><b><a href="docs/videos/happy-new-year-2027.mp4">Happy New Year 2027</a></b><br>18 seconds, from Qorvex Consulting.</td>
+</tr>
+</table>
 
 ## Get your LinkedIn file
 
