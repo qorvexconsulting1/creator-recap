@@ -1,0 +1,18 @@
+name: Something is wrong
+description: Creator Recap did not do what you expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't attach your LinkedIn file or paste names from it. Anyone can read this page.
+  - type: dropdown
+    id: source
+    attributes: {label: What did you use?, options: [Analytics export (.xlsx), Data archive (.zip), Typed numbers, Compare posts]}
+    validations: {required: true}
+  - type: input
+    id: browser
+    attributes: {label: Browser and language, placeholder: "Chrome, LinkedIn in English"}
+  - type: textarea
+    id: what
+    attributes: {label: "What did you do, and what happened?"}
+    validations: {required: true}

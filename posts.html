@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare posts · Creator Recap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="See which of your posts got the best response. Your file never leaves your browser.">
+<link rel="icon" href="docs/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html">Creator Recap</a>
+  <nav aria-label="Pages"><a href="index.html">Recap</a><a href="posts.html" aria-current="page">Compare posts</a><a href="https://github.com/qorvexconsulting1/creator-recap">GitHub</a></nav>
+</header>
+<main class="wrap">
+  <div style="display:grid;gap:18px;padding-block:28px 0">
+    <h1>Which posts got a response?</h1>
+    <p class="soft">List your posts in a spreadsheet with their impressions, reactions and comments, save it as a CSV and choose it here. It stays in your browser.</p>
+    <div class="row"><button type="button" class="main" id="pick">Choose CSV</button><button type="button" id="template">Copy CSV template</button></div>
+    <input class="sr" type="file" id="file" accept=".csv" tabindex="-1" aria-label="CSV of posts">
+    <p id="status" aria-live="polite">Showing sample posts.</p>
+  </div>
+  <div class="results">
+    <div><h2>Best response first</h2>
+      <table style="margin-top:14px"><thead><tr><th>Post</th><th class="num">Seen</th><th class="num">Response</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="soft" style="margin-top:10px;font-size:14px">Response is reactions plus comments, divided by impressions.</p></div>
+    <div style="display:grid;gap:32px;align-content:start">
+      <div class="brief"><h2>Next post</h2><p id="brief"></p><div><button type="button" id="copy">Copy</button></div></div>
+      <div class="topics" id="topicbox"><h2>Words you return to</h2><div id="topics"></div></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>Creator Recap by Qorvex Consulting</span><span>Independent project. Not affiliated with LinkedIn.</span></div></footer>
+<script type="module" src="src/posts-page.js"></script>
+</body>
+</html>

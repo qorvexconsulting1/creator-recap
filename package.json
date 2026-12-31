@@ -1,0 +1,9 @@
+{
+  "name": "creator-recap",
+  "version": "1.0.0",
+  "description": "Turn your LinkedIn year into one image, in your browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8000" }
+}

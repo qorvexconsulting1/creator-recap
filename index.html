@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creator Recap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Turn your LinkedIn year into one image. Free, open source, and your files never leave your browser.">
+<link rel="icon" href="docs/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html">Creator Recap</a>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">Recap</a><a href="posts.html">Compare posts</a><a href="https://github.com/qorvexconsulting1/creator-recap">GitHub</a></nav>
+</header>
+<main>
+<section class="studio">
+  <div class="form">
+    <div>
+      <h1>Your LinkedIn year in one image</h1>
+      <p class="soft" style="margin-top:12px">Drop in the file LinkedIn gives you, or type your numbers. Everything happens in this page. Nothing is uploaded.</p>
+    </div>
+    <div class="drop" id="drop">
+      <div class="row">
+        <button type="button" class="main" id="pick">Choose LinkedIn file</button>
+        <button type="button" id="clear">Clear everything</button>
+      </div>
+      <input class="sr" type="file" id="file" multiple accept=".xlsx,.zip,.csv" tabindex="-1" aria-label="LinkedIn file">
+      <p id="status" aria-live="polite">Analytics export (.xlsx), data archive (.zip) or both. <a href="#get-file">How to get them</a></p>
+    </div>
+    <div class="fields">
+      <div><label for="name">Name</label><input type="text" id="name" maxlength="40" autocomplete="name"></div>
+      <div><label for="year">Year</label><select id="year"></select></div>
+    </div>
+    <div>
+      <div class="fields" id="stats"></div>
+      <p class="soft" style="margin-top:8px;font-size:14px">Leave a box empty to keep it off the card.</p>
+      <p class="bad" id="error" aria-live="polite"></p>
+    </div>
+    <fieldset id="factbox"><legend>What stands out</legend><div class="facts" id="facts"></div></fieldset>
+    <div><label for="line">Highlight on the card</label><input type="text" id="line" maxlength="110"></div>
+    <fieldset><legend>Card colour</legend><div class="swatches" id="styles"></div></fieldset>
+    <details><summary>Monthly impressions</summary>
+      <label for="months">Twelve numbers, January to December, separated by spaces</label>
+      <textarea id="months" rows="2" aria-describedby="error"></textarea>
+    </details>
+    <label class="check"><input type="checkbox" id="credit" checked> Show “Made with Creator Recap” on the card</label>
+  </div>
+  <div class="stage"><div>
+    <canvas id="card" width="1200" height="1200" role="img" aria-label="Recap card"></canvas>
+    <div class="row"><button type="button" class="main" id="save">Download image</button><button type="button" id="copy">Copy post text</button></div>
+    <p id="said" aria-live="polite" style="font-weight:600"></p>
+  </div></div>
+</section>
+<section class="guide" id="get-file"><div class="wrap">
+  <h2>Get your file from LinkedIn</h2>
+  <div class="cols">
+    <div><h3>Analytics: impressions, engagements, followers</h3>
+      <ol><li>On a computer, open your LinkedIn profile and choose <b>Post impressions</b> under Analytics.</li><li>Set the dates to cover the whole year.</li><li>Press <b>Export</b> and drop the .xlsx file here.</li></ol></div>
+    <div><h3>Archive: posts, connections, comments</h3>
+      <ol><li>Open <b>Settings</b>, then <b>Data privacy</b>, then <b>Get a copy of your data</b>.</li><li>Pick <b>Connections</b> for a file within minutes. The larger archive also has your posts and comments, and can take a day.</li><li>Drop the .zip file here. You don't need to open it.</li></ol></div>
+  </div>
+</div></section>
+<section class="wrap trust">
+  <h2>Your data stays with you</h2>
+  <dl>
+    <div><dt>Nothing is sent</dt><dd>The page is locked so that it can't send data anywhere. It has no account, tracking or cookies.</dd></div>
+    <div><dt>Messages are never opened</dt><dd>From your archive it reads three lists: connections, posts and comments. It only counts dates.</dd></div>
+    <div><dt>Anyone can check</dt><dd>The code is open source under the MIT licence. <a href="https://github.com/qorvexconsulting1/creator-recap">Read it on GitHub</a>.</dd></div>
+  </dl>
+</section>
+</main>
+<footer><div class="wrap"><span>Creator Recap by Qorvex Consulting</span><span>Independent project. Not affiliated with LinkedIn.</span></div></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

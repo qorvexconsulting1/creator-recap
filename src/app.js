@@ -1,0 +1,179 @@
+import { emptyData, merge, readFile, toNumber } from './parse.js';
+import { buildRecap, defaultYear, format, yearsIn } from './recap.js';
+import { drawCard, LABELS, ranked, STYLES } from './card.js';
+
+const $ = (id) => document.getElementById(id);
+const KEYS = Object.keys(LABELS);
+const NAMES = { impressions: 'Impressions', followers: 'New followers', engagements: 'Engagements', posts: 'Posts', connections: 'New connections', comments: 'Comments written' };
+const SAMPLE = {
+  name: 'Sample Creator', line: 'October was my biggest month, with 14,200 impressions',
+  stats: { impressions: 84000, followers: 1250, engagements: 3400, posts: 48 },
+  months: [3100, 4200, 3900, 5600, 4800, 6300, 5900, 7400, 8200, 14200, 9800, 10600],
+};
+let data = emptyData(), sample = true;
+
+for (const key of KEYS) {
+  const box = document.createElement('div'), label = document.createElement('label'), input = document.createElement('input');
+  Object.assign(label, { htmlFor: 's-' + key, textContent: NAMES[key] });
+  Object.assign(input, { id: 's-' + key, type: 'text', inputMode: 'numeric' });
+  input.setAttribute('aria-describedby', 'error');
+  box.append(label, input);
+  $('stats').append(box);
+}
+Object.keys(STYLES).forEach((key, i) => {
+  const label = document.createElement('label'), input = document.createElement('input'), chip = document.createElement('i');
+  Object.assign(input, { type: 'radio', name: 'style', value: key, checked: i === 0 });
+  chip.style.background = STYLES[key].bg;
+  chip.style.border = '1px solid #0b1a3a';
+  label.append(input, chip, key[0].toUpperCase() + key.slice(1));
+  $('styles').append(label);
+});
+
+function setYears(found = []) {
+  const now = new Date().getFullYear(), list = [...new Set([...found, now, now - 1])].sort((a, b) => b - a);
+  $('year').replaceChildren(...list.map((y) => new Option(y, y)));
+  const want = defaultYear();
+  $('year').value = !found.length || found.includes(want) ? want : found[0];
+}
+
+function setFacts(facts) {
+  $('factbox').hidden = !facts.length;
+  $('facts').replaceChildren(...facts.map((text) => {
+    const label = document.createElement('label'), input = document.createElement('input');
+    Object.assign(input, { type: 'radio', name: 'fact', value: text, checked: text === $('line').value });
+    label.append(input, text);
+    return label;
+  }));
+}
+
+function read() {
+  const stats = {}, errors = [];
+  for (const key of KEYS) {
+    const raw = $('s-' + key).value.trim(), n = raw === '' ? null : toNumber(raw);
+    const bad = raw !== '' && (n === null || n > 1e12);
+    $('s-' + key).setAttribute('aria-invalid', bad);
+    if (bad) errors.push(`${NAMES[key]} needs a number, such as 1200.`);
+    stats[key] = bad ? null : n;
+  }
+  const parts = $('months').value.trim().split(/[\s;]+/).filter(Boolean);
+  let trend = null;
+  if (parts.length) {
+    const nums = parts.map((p) => toNumber(p.replace(/,$/, '')));
+    if (nums.length === 12 && nums.every((n) => n !== null)) trend = nums;
+    else errors.push('Monthly impressions needs exactly 12 numbers with spaces between them.');
+  }
+  return { errors, card: { stats, trend, name: $('name').value.trim(), year: +$('year').value, line: $('line').value.trim(), style: document.querySelector('[name=style]:checked').value, credit: $('credit').checked, sample } };
+}
+
+function draw() {
+  const { errors, card } = read();
+  $('error').textContent = errors.join(' ');
+  drawCard($('card').getContext('2d'), card);
+  $('card').setAttribute('aria-label', `Recap card for ${card.name || 'you'}, ${card.year}: ${ranked(card.stats).map(([k, v]) => `${format(v)} ${LABELS[k]}`).join(', ')}. ${card.line}`);
+}
+
+function fill(recap) {
+  for (const key of KEYS) if (recap.stats[key] !== null && recap.stats[key] !== undefined) $('s-' + key).value = format(recap.stats[key]);
+  $('months').value = recap.trend ? recap.trend.map(format).join(' ') : '';
+}
+
+function blank() {
+  for (const key of KEYS) $('s-' + key).value = '';
+  for (const id of ['months', 'line', 'name']) $(id).value = '';
+  sample = false;
+  setFacts([]);
+}
+
+function useData() {
+  const recap = buildRecap(data, +$('year').value);
+  for (const key of KEYS) $('s-' + key).value = '';
+  fill(recap);
+  $('line').value = recap.facts[0] ?? '';
+  setFacts(recap.facts);
+  const names = { analytics: 'analytics', posts: 'posts', connections: 'connections', comments: 'comments' };
+  let text = `Read your ${data.found.map((f) => names[f]).join(', ')} for ${recap.year}.`;
+  if (recap.partial) text += ` The analytics only cover ${recap.partial[0]} to ${recap.partial[1]}. Export the whole year for full totals.`;
+  if (data.found.includes('analytics') && recap.stats.posts === null) text += ' Your post count is not in this file, so type it in.';
+  $('status').textContent = text;
+  draw();
+}
+
+async function load(files) {
+  if (!files.length) return;
+  let added = emptyData();
+  const problems = [];
+  $('status').textContent = 'Reading…';
+  for (const file of files) {
+    try {
+      if (file.size > 500 * 1024 * 1024) throw new Error('It is too big.');
+      const one = readFile(file.name, new Uint8Array(await file.arrayBuffer()));
+      if (one.found.length) added = merge(added, one);
+      else problems.push(`${file.name} has none of the lists this tool reads.`);
+    } catch (e) { console.error(e); problems.push(`${file.name} could not be read. Try downloading it from LinkedIn again.`); }
+  }
+  if (added.found.length) {
+    if (sample) blank();
+    data = merge(data, added);
+    setYears(yearsIn(data));
+    useData();
+  } else $('status').textContent = '';
+  if (problems.length) $('status').textContent += ' ' + problems.join(' ');
+}
+
+$('pick').onclick = () => $('file').click();
+$('file').onchange = () => { load([...$('file').files]); $('file').value = ''; };
+for (const type of ['dragover', 'drop', 'dragleave']) addEventListener(type, (e) => {
+  e.preventDefault();
+  $('drop').classList.toggle('over', type === 'dragover');
+  if (type === 'drop') load([...e.dataTransfer.files]);
+});
+$('clear').onclick = () => { data = emptyData(); blank(); setYears(); $('status').textContent = 'Cleared. Type your numbers or choose a file.'; draw(); $('name').focus(); };
+$('year').onchange = () => { if (data.found.length) useData(); else draw(); };
+$('facts').onchange = (e) => { $('line').value = e.target.value; draw(); };
+document.querySelector('.form').addEventListener('input', (e) => {
+  if (e.target.type === 'file') return;
+  // Changing a number, name or month makes it the person's own card.
+  if (sample && (/^s-/.test(e.target.id) || e.target.id === 'months')) {
+    const { id, value } = e.target, name = $('name').value;
+    blank();
+    if (name !== SAMPLE.name) $('name').value = name;
+    $(id).value = value;
+    $('status').textContent = 'Sample cleared. Add the rest of your numbers.';
+  }
+  draw();
+});
+
+const say = (text) => { $('said').textContent = text; };
+$('save').onclick = async () => {
+  const { errors, card } = read();
+  if (errors.length) return say('Fix the number marked in the form first.');
+  if (!ranked(card.stats).length) return say('Add at least one number first.');
+  await document.fonts.ready;
+  draw();
+  $('card').toBlob(async (blob) => {
+    const filename = `creator-recap-${card.year}.png`;
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      say('Image ready. Check the numbers, then post it.');
+    } catch { say('The image was not saved. You can right-click the card and save it.'); }
+  }, 'image/png');
+};
+$('copy').onclick = async () => {
+  const { card } = read(), stats = ranked(card.stats);
+  if (!stats.length) return say('Add at least one number first.');
+  const text = [`My ${card.year} on LinkedIn:`, '', ...stats.map(([k, v]) => `${format(v)} ${LABELS[k]}`), ...(card.line ? ['', card.line + '.'] : []), '', 'What worked for you this year?'].join('\n');
+  try { await navigator.clipboard.writeText(text); say('Post text copied.'); } catch { say('Your browser blocked copying.'); }
+};
+
+setYears();
+$('name').value = SAMPLE.name;
+$('line').value = SAMPLE.line;
+fill({ stats: SAMPLE.stats, trend: SAMPLE.months });
+setFacts([]);
+$('status').prepend('This is sample data. ');
+draw();
+Promise.all(['800 expanded 60px', '500 30px', '600 30px', '700 expanded 40px'].map((f) => document.fonts.load(f + ' Archivo'))).then(draw, draw);
