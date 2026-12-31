@@ -46,7 +46,7 @@ Four colours: Copper, Graphite, Forest and Gold.
 3. **Press Export.** LinkedIn saves a file to your computer, usually in Downloads.
 4. **Go back and press Choose LinkedIn file,** or drag the file onto the page. The card fills itself in.
 5. **Make it yours.** Add your name, then pick a highlight, an agent style and a colour.
-6. **Press Post on LinkedIn.** The site writes the post for you and opens LinkedIn with it filled in. Press **Ctrl + V** (**Cmd + V** on a Mac) to add your card, check it, then press **Post**.
+6. **Press Post on LinkedIn.** The site writes the post for you and opens LinkedIn with it filled in. Click the picture button there and choose your card from Downloads. Check it, then press **Post**.
 
 On a phone, or no file? Type your numbers instead.
 

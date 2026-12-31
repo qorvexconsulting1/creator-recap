@@ -134,7 +134,7 @@ export function drawCard(ctx, card, art = {}) {
 
   ctx.fillStyle = c.soft;
   ctx.font = font(550, 23);
-  if (card.credit) ctx.fillText('Made with Creator Recap', pad, 1136);
+  if (card.credit) ctx.fillText('Make yours free: qorvexconsulting1.github.io/creator-recap', pad, 1136);
   if (card.sample) {
     ctx.textAlign = 'right';
     ctx.font = font(700, 25);

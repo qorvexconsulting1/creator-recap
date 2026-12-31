@@ -89,7 +89,7 @@ function fill(recap) {
 
 function blank() {
   for (const key of KEYS) $('s-' + key).value = '';
-  for (const id of ['line', 'name']) $(id).value = '';
+  for (const id of ['line', 'name', 'focus']) $(id).value = '';
   sample = false;
   setFacts([]);
 }
@@ -159,13 +159,14 @@ document.querySelector('.form').addEventListener('input', (e) => {
 const say = (text) => { $('said').textContent = text; };
 // Writes the post from the card. Once someone edits the text, their words stay until they press Rewrite.
 let edited = false;
+// No web address in it: LinkedIn would turn that into a preview, which takes the picture's place.
 function writePost(card) {
   if (edited) return;
   const list = summary(card);
   $('post').value = !list.length ? '' : [
     card.mode === 'work' ? `What I built in ${card.year}:` : `My ${card.year} on LinkedIn, presented by my agent team:`,
     '', ...list.map((x) => '• ' + x), ...(card.line ? ['', card.line.replace(/\.?$/, '.')] : []),
-    '', 'How was your year?', ...(card.credit ? ['', 'Make your own card, free: https://qorvexconsulting1.github.io/creator-recap/'] : []),
+    '', 'How was your year?',
     '', '#YearInReview #CreatorRecap'].join('\n');
 }
 $('post').addEventListener('input', () => { edited = true; });
@@ -199,7 +200,7 @@ $('save').onclick = async () => {
 // Touch laptops count as computers. An iPad says it is a Mac, but no Mac has a touch screen.
 const isPhone = () => /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
 
-// A web page can't attach a picture to a LinkedIn post, so the picture goes on the clipboard and the text in the link.
+// A web page can't attach a picture to a LinkedIn post, so the text goes in the link and the picture is saved to add there.
 $('share').onclick = async () => {
   if (read().card.sample) return say('This is still the sample. Add your own numbers first.');
   const made = await image();
@@ -210,14 +211,8 @@ $('share').onclick = async () => {
     try { await navigator.share({ files: [file], text }); say('If your text is missing in LinkedIn, paste it. It is copied.'); } catch (e) { if (e.name !== 'AbortError') say('Sharing did not open. Download the image instead.'); }
     return;
   }
-  const key = /Mac/.test(navigator.platform) ? 'Cmd + V' : 'Ctrl + V';
-  try {
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': made.blob })]);
-    say(`LinkedIn is open with your text. Click in the post, press ${key} to add your card, then press Post.`);
-  } catch {
-    download(made);
-    say('LinkedIn is open with your text. Add the image that was just downloaded, then press Post.');
-  }
+  download(made);
+  say(`LinkedIn is open with your text, and your card is saved in Downloads. In the LinkedIn post, click the picture button, choose ${made.filename}, then press Post.`);
   open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text), '_blank', 'noopener');
 };
 $('copy').onclick = async () => {
