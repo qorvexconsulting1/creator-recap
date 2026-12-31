@@ -196,13 +196,16 @@ $('save').onclick = async () => {
   say('Image ready. Check the numbers, then post it.');
 };
 
+// Touch laptops count as computers. An iPad says it is a Mac, but no Mac has a touch screen.
+const isPhone = () => /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+
 // A web page can't attach a picture to a LinkedIn post, so the picture goes on the clipboard and the text in the link.
 $('share').onclick = async () => {
   if (read().card.sample) return say('This is still the sample. Add your own numbers first.');
   const made = await image();
   if (!made) return;
   const text = $('post').value, file = new File([made.blob], made.filename, { type: 'image/png' });
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+  if (isPhone() && navigator.canShare?.({ files: [file] })) {
     try { await navigator.clipboard.writeText(text); } catch { /* the share sheet still gets the text */ }
     try { await navigator.share({ files: [file], text }); say('If your text is missing in LinkedIn, paste it. It is copied.'); } catch (e) { if (e.name !== 'AbortError') say('Sharing did not open. Download the image instead.'); }
     return;
